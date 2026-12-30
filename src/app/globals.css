@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+@theme inline {
+  --color-cinema: var(--bg-cinema);
+  --color-cinema-elevated: var(--bg-cinema-elevated);
+  --color-cinema-subtle: var(--bg-cinema-subtle);
+
+  --color-editorial: var(--bg-editorial);
+  --color-editorial-elevated: var(--bg-editorial-elevated);
+  --color-editorial-muted: var(--bg-editorial-muted);
+
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-on-dark: var(--ink-on-dark);
+  --color-ink-on-dark-muted: var(--ink-on-dark-muted);
+
+  --color-signal: var(--accent-signal);
+  --color-status-online: var(--accent-status-online);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-badge: var(--radius-badge);
+  --radius-card: var(--radius-card);
+  --radius-modal: var(--radius-modal);
+  --radius-pill: var(--radius-pill);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-cinema);
+    color: var(--ink-on-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100svh;
+    background-color: var(--bg-cinema);
+    color: var(--ink-on-dark);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--ink-on-dark);
+    color: var(--ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-signal);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis smooth scroll base contract */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Editorial utility classes bound directly to Design Tokens */
+.page-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-px);
+}
+
+.type-display-lg {
+  font-family: var(--font-sans);
+  font-size: var(--text-display-lg);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.type-section-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-section-title);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.type-heading-sm {
+  font-family: var(--font-sans);
+  font-size: var(--text-heading-sm);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.type-card-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-card-title);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.type-nav {
+  font-family: var(--font-sans);
+  font-size: var(--text-nav);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  font-weight: 500;
+}
+
+.type-mono-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-meta);
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.type-mono-micro {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-micro);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
