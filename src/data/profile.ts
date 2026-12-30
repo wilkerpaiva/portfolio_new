@@ -11,6 +11,7 @@ export interface ProfileData {
   name: string;
   firstName: string;
   monogram: string;
+  avatarUrl: string;
   handle: string;
   role: string;
   roleUpper: string;
@@ -45,6 +46,7 @@ export const WILKER_PROFILE: ProfileData = {
   name: 'Wilker Paiva',
   firstName: 'WILKER',
   monogram: 'WP',
+  avatarUrl: '/media/profile/wilker-avatar.jpg',
   handle: 'wilker_paiva',
   role: 'Editor de Vídeo & Motion Designer',
   roleUpper: 'EDITOR DE VÍDEO & MOTION DESIGN',
@@ -52,11 +54,10 @@ export const WILKER_PROFILE: ProfileData = {
   locationShort: 'FORTALEZA · DESDE 2022',
   locationFull: 'FORTALEZA, CE · BRASIL',
   sinceYear: 2022,
-  experienceSummary: '+3 anos · 28+ projetos entregues',
+  experienceSummary: '+4 anos · 28+ projetos entregues',
   availability: 'Disponível para projetos freelance e oportunidades em tempo integral',
   bio: [
-    'Editor de vídeo e motion designer baseado em Fortaleza, CE, com mais de 3 anos transformando briefings em narrativas visuais de alto impacto.',
-    'Atuo do corte rítmico ao motion graphics completo para anúncios de performance, canais de YouTube, campanhas institucionais, documentários e conteúdo digital — sempre unindo precisão técnica, design editorial e retenção de audiência.',
+    'Editor de vídeo com mais de 4 anos de experiência na criação de anúncios e conteúdos digitais de alto impacto para redes sociais. Domínio de Adobe Premiere Pro, After Effects e Capcut e Davinci Resolve, com entregas consistentes dentro de prazos desafiadores. Atuação voltada para tendências de mídia, formatos específicos de plataformas (vídeos longos e curtos) e produção de vídeos que engajam e convertem. Criativo, com atenção aos detalhes e capacidade de colaboração em equipes multidisciplinares, unindo visão estratégica, storytelling visual e inovação para fortalecer marcas e campanhas.',
   ],
   specialties: [
     'Edição de Vídeo & Storytelling',
@@ -70,6 +71,7 @@ export const WILKER_PROFILE: ProfileData = {
     'Adobe Premiere Pro',
     'Adobe After Effects',
     'DaVinci Resolve',
+    'CapCut',
     'Adobe Photoshop',
     'Adobe Illustrator',
   ],

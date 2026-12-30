@@ -11,6 +11,7 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Maximize2,
   Minimize2,
   Pause,
@@ -84,13 +85,14 @@ function LightboxPlayerStage({
   const videoRef = useRef<HTMLVideoElement>(null);
   const scrubberRef = useRef<HTMLDivElement>(null);
 
-  const useRealVideo = Boolean(project.videoReady) && !videoFailed;
+  const isYouTube = Boolean(project.youtubeId);
+  const useRealVideo = !isYouTube && Boolean(project.videoReady) && !videoFailed;
   const isVertical = project.nativeOrientation === 'vertical-9-16';
   const progressRatio = duration > 0 ? Math.min(1, Math.max(0, currentTime / duration)) : 0;
 
   // Simulated editing-suite clock when operating in Studio Preview mode (before real MP4s in Etapa 07)
   useEffect(() => {
-    if (useRealVideo || !isPlaying || isScrubbing) {
+    if (isYouTube || useRealVideo || !isPlaying || isScrubbing) {
       return;
     }
 
@@ -113,7 +115,7 @@ function LightboxPlayerStage({
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [useRealVideo, isPlaying, isScrubbing, duration]);
+  }, [isYouTube, useRealVideo, isPlaying, isScrubbing, duration]);
 
   // Sync Fullscreen API state
   useEffect(() => {
@@ -223,20 +225,20 @@ function LightboxPlayerStage({
       }
 
       if (event.key === ' ' || event.code === 'Space') {
-        if (activeTag !== 'a' && activeTag !== 'button') {
+        if (!isYouTube && activeTag !== 'a' && activeTag !== 'button') {
           event.preventDefault();
           togglePlay();
         }
         return;
       }
 
-      if (event.key === 'm' || event.key === 'M') {
+      if (!isYouTube && (event.key === 'm' || event.key === 'M')) {
         event.preventDefault();
         toggleMute();
         return;
       }
 
-      if (event.key === 'f' || event.key === 'F') {
+      if (!isYouTube && (event.key === 'f' || event.key === 'F')) {
         event.preventDefault();
         toggleFullscreen();
         return;
@@ -273,7 +275,56 @@ function LightboxPlayerStage({
     toggleFullscreen,
     seekToRatio,
     progressRatio,
+    isYouTube,
   ]);
+
+  if (isYouTube && project.youtubeId) {
+    const embedUrl = `https://www.youtube-nocookie.com/embed/${project.youtubeId}?autoplay=1&rel=0&modestbranding=1`;
+
+    return (
+      <div
+        ref={stageRef}
+        className="relative mx-auto flex w-full max-w-[1040px] flex-col overflow-hidden rounded-[var(--radius-modal)] border border-[var(--border-dark)] bg-cinema-elevated shadow-[var(--shadow-lightbox)]"
+      >
+        <div className="relative aspect-[16/9] max-h-[58svh] w-full bg-cinema">
+          <iframe
+            src={embedUrl}
+            title={project.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="h-full w-full border-0"
+          />
+        </div>
+
+        <div className="relative z-[3] flex items-center justify-between gap-3 border-t border-[var(--border-dark)] bg-cinema px-3.5 py-2.5 sm:px-5">
+          <div className="flex items-center gap-2.5">
+            <TimecodeBadge tone="cinema" signalDot>
+              YOUTUBE · 16:9 HD
+            </TimecodeBadge>
+            <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ink-on-dark-muted tabular-nums">
+              {project.duration}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="type-mono-micro hidden text-ink-on-dark-muted md:inline">
+              ESC · ← →
+            </span>
+            <a
+              href={project.fullVideoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-pill)] border border-[var(--border-dark)] bg-cinema-elevated px-3 font-mono text-[10px] font-medium tracking-[0.12em] text-ink-on-dark uppercase transition-colors duration-[var(--dur-fast)] hover:border-[var(--ink-on-dark)] hover:bg-cinema-subtle"
+            >
+              <span>Abrir no YouTube</span>
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

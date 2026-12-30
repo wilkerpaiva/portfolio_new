@@ -157,17 +157,16 @@ export function HeroShowreel({
               >
                 <WilkerWordmark
                   variant="display"
+                  surface="glass"
                   decorative
-                  style={{ filter: 'var(--shadow-hero-wordmark)' }}
-                  className="text-[var(--ink-pure-white)] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-editorial)] group-hover:opacity-90"
+                  className="transition-[transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-editorial)] group-hover:scale-[1.01]"
                 />
               </button>
             ) : (
               <WilkerWordmark
                 variant="display"
+                surface="glass"
                 decorative
-                style={{ filter: 'var(--shadow-hero-wordmark)' }}
-                className="text-[var(--ink-pure-white)]"
               />
             )}
           </div>

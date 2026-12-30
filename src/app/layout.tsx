@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     siteName: WILKER_PROFILE.name,
     title: `${WILKER_PROFILE.name} — ${WILKER_PROFILE.role}`,
     description:
-      'Anúncios, conteúdo digital, motion graphics e storytelling. +3 anos de experiência e 28+ projetos entregues.',
+      'Anúncios, conteúdo digital, motion graphics e storytelling. +4 anos de experiência e 28+ projetos entregues.',
   },
   twitter: {
     card: 'summary_large_image',

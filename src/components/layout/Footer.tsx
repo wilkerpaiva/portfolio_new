@@ -248,17 +248,29 @@ export function Footer({ wordmarkVideoSrc }: FooterProps) {
         </div>
       </div>
 
-      {/* Sub-Footer Legal & Scroll-to-Top */}
+      {/* Sub-Footer Legal, Dev Credit & Scroll-to-Top */}
       <div className="border-t border-[var(--border-dark)]">
-        <div className="page-container flex flex-col items-start justify-between gap-3 py-5 sm:flex-row sm:items-center">
-          <p className="type-mono-micro text-ink-on-dark-muted">
+        <div className="page-container flex flex-col items-center gap-3 py-5 text-center md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:text-left">
+          <p className="type-mono-micro text-ink-on-dark-muted md:justify-self-start">
             © 2026 WILKER PAIVA · {WILKER_PROFILE.roleUpper}
+          </p>
+
+          <p className="type-mono-micro text-ink-on-dark-muted md:justify-self-center">
+            Desenvolvido por{' '}
+            <a
+              href="https://gabson-roger.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink-on-dark underline-offset-4 transition-opacity duration-[var(--dur-fast)] hover:underline hover:opacity-75"
+            >
+              Gabson Roger
+            </a>
           </p>
 
           <button
             type="button"
             onClick={() => scrollTo(0)}
-            className="group inline-flex cursor-pointer items-center gap-1.5 font-mono text-[length:var(--text-mono-micro)] font-medium tracking-[0.14em] text-ink-on-dark uppercase transition-opacity duration-[var(--dur-fast)] hover:opacity-65"
+            className="group inline-flex cursor-pointer items-center gap-1.5 font-mono text-[length:var(--text-mono-micro)] font-medium tracking-[0.14em] text-ink-on-dark uppercase transition-opacity duration-[var(--dur-fast)] hover:opacity-65 md:justify-self-end"
           >
             <span>Voltar ao topo</span>
             <ArrowUp

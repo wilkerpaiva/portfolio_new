@@ -57,6 +57,21 @@ export function MasonryVideoCard({
   }, [clearHoverTimer]);
 
   useEffect(() => {
+    if (!isPreviewActive || !hasPreviewVideo) {
+      return;
+    }
+    const video = videoRef.current;
+    if (!video) {
+      return;
+    }
+    video.muted = true;
+    if (video.readyState >= 2) {
+      setVideoLoaded(true);
+    }
+    video.play().catch(() => {});
+  }, [isPreviewActive, hasPreviewVideo]);
+
+  useEffect(() => {
     return () => {
       clearHoverTimer();
     };
@@ -107,8 +122,10 @@ export function MasonryVideoCard({
                 muted
                 loop
                 playsInline
-                preload="none"
+                preload="auto"
                 onLoadedData={() => setVideoLoaded(true)}
+                onCanPlay={() => setVideoLoaded(true)}
+                onPlaying={() => setVideoLoaded(true)}
                 className={[
                   'absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[var(--dur-base)] ease-[var(--ease-editorial)] group-hover:scale-[1.035]',
                   videoLoaded ? 'opacity-100' : 'opacity-0',

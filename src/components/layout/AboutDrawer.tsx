@@ -8,7 +8,6 @@ import { MOTION, REDUCED_MOTION_QUERY } from '@/lib/motion';
 import { useSmoothScroll } from '@/components/layout/SmoothScrollProvider';
 import { PillButton } from '@/components/ui/PillButton';
 import { TimecodeBadge } from '@/components/ui/TimecodeBadge';
-import { WilkerWordmark } from '@/components/ui/WilkerWordmark';
 
 function getFocusableElements(container: HTMLElement): HTMLElement[] {
   const selector = [
@@ -208,8 +207,14 @@ export function AboutDrawer({ isOpen, onClose }: AboutDrawerProps) {
         <div className="flex flex-1 flex-col gap-8 px-6 py-7 sm:px-8">
           {/* Identity Block */}
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[var(--radius-card)] border border-[var(--border-dark)] bg-cinema text-ink-on-dark">
-              <WilkerWordmark variant="monogram" decorative className="w-10" />
+            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-dark)] bg-cinema">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={WILKER_PROFILE.avatarUrl}
+                alt={`Retrato de ${WILKER_PROFILE.name}`}
+                decoding="async"
+                className="h-full w-full object-cover object-top"
+              />
             </div>
             <div className="space-y-1">
               <h2 id="about-drawer-title" className="type-heading-sm text-ink-on-dark">

@@ -29,6 +29,8 @@ export interface ProjectItem {
   triptychFrames?: readonly [string, string, string];
   previewVideoUrl?: string;
   fullVideoUrl: string;
+  /** Optional YouTube video ID for embedded horizontal playback inside CinemaLightbox */
+  youtubeId?: string;
   /** True once encoded MP4/WebM asset is available in public/media */
   videoReady?: boolean;
   summary: string;
@@ -72,6 +74,28 @@ export const SHOWREEL_PROJECT: ProjectItem = {
 };
 
 export const PROJECTS: readonly ProjectItem[] = [
+  {
+    id: '12',
+    slug: 'brazilcore-por-que-o-brasil-esta-na-moda',
+    title: 'BRAZILCORE: Por que o Brasil está na moda?!',
+    client: 'Canal Pedro Daher',
+    year: 2026,
+    category: 'edicao',
+    categoryLabel: 'EDIÇÃO',
+    duration: '17:32',
+    masonryAspectRatio: '16/9',
+    nativeOrientation: 'horizontal',
+    posterUrl: '/media/projects/brazilcore-por-que-o-brasil-esta-na-moda/poster.jpg',
+    previewVideoUrl: '/media/projects/brazilcore-por-que-o-brasil-esta-na-moda/preview.mp4',
+    fullVideoUrl: 'https://www.youtube.com/watch?v=jEx5t3wDsvc',
+    youtubeId: 'jEx5t3wDsvc',
+    videoReady: true,
+    summary:
+      'Vídeo ensaio widescreen para o canal de Pedro Daher explorando o fenômeno cultural e estético do Brazilcore, com ritmo editorial ágil, inserções de arquivo, grafismos e narrativa voltada à retenção no YouTube.',
+    role: 'Edição de Vídeo, Storytelling & Motion Editorial',
+    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
+    featured: true,
+  },
   {
     id: '01',
     slug: 'flexge-connect-2027',
